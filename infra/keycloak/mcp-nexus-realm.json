@@ -1,0 +1,83 @@
+{
+  "realm": "mcp-nexus",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "roles": {
+    "realm": [
+      { "name": "administrator", "description": "Full platform administrator" },
+      { "name": "developer", "description": "Developer with tool & workflow write access" },
+      { "name": "operator", "description": "SRE / Governance approver" },
+      { "name": "viewer", "description": "Read-only observer" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "mcp-nexus-frontend",
+      "name": "MCP Nexus React SPA",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "redirectUris": ["http://localhost:5173/*", "http://127.0.0.1:5173/*"],
+      "webOrigins": ["http://localhost:5173", "http://127.0.0.1:5173"],
+      "protocolMappers": [
+        {
+          "name": "mcp-nexus-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "mcp-nexus-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "elena.vance",
+      "email": "elena.vance@mcpnexus.dev",
+      "firstName": "Elena",
+      "lastName": "Vance",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "NexusDev!2026", "temporary": false }],
+      "realmRoles": ["administrator"]
+    },
+    {
+      "username": "marcus.chen",
+      "email": "marcus.chen@mcpnexus.dev",
+      "firstName": "Marcus",
+      "lastName": "Chen",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "NexusDev!2026", "temporary": false }],
+      "realmRoles": ["developer"]
+    },
+    {
+      "username": "priya.nair",
+      "email": "priya.nair@mcpnexus.dev",
+      "firstName": "Priya",
+      "lastName": "Nair",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "NexusDev!2026", "temporary": false }],
+      "realmRoles": ["operator"]
+    },
+    {
+      "username": "alex.rivera",
+      "email": "alex.rivera@mcpnexus.dev",
+      "firstName": "Alex",
+      "lastName": "Rivera",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "NexusDev!2026", "temporary": false }],
+      "realmRoles": ["viewer"]
+    }
+  ]
+}

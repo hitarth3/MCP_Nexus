@@ -1,0 +1,31 @@
+name: MCP Nexus CD (Manual / Tagged Release)
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target deployment environment
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify required deployment secrets configured
+        run: |
+          if [ -z "${{ secrets.DEPLOY_REGISTRY_TOKEN }}" ] || [ -z "${{ secrets.CREDENTIAL_ENCRYPTION_KEY }}" ]; then
+            echo "Deployment secrets not configured; aborting safely."
+            exit 1
+          fi
+      - name: Build and push release images
+        run: |
+          echo "Configured registry deployment step for ${{ inputs.environment }}"

@@ -1,0 +1,41 @@
+{
+  "title": "MCP Nexus — Service Health & Reliability",
+  "uid": "mcp-nexus-health",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "API Request Throughput (req/s)",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "sum by (status_code) (rate(mcp_nexus_http_requests_total[1m]))", "refId": "A" }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Active Tool Executions",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 8 },
+      "targets": [{ "expr": "mcp_nexus_active_executions", "refId": "A" }]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Upstream MCP Server Health (1=Healthy, 0.5=Degraded, 0=Down)",
+      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 8 },
+      "targets": [{ "expr": "mcp_nexus_server_health_status", "refId": "A" }]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Workflow Runs by Status",
+      "gridPos": { "x": 0, "y": 8, "w": 24, "h": 8 },
+      "targets": [
+        { "expr": "sum by (status) (increase(mcp_nexus_workflow_runs_total[15m]))", "refId": "A" }
+      ]
+    }
+  ]
+}

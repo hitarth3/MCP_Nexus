@@ -1,0 +1,43 @@
+groups:
+  - name: mcp_nexus_sre_alerts
+    rules:
+      - alert: McpServerDisconnectedRepeated
+        expr: mcp_nexus_server_health_status == 0
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Upstream MCP server {{ $labels.server_namespace }} is disconnected"
+          description: "MCP server {{ $labels.server_namespace }} reported unhealthy/disconnected state for > 3 minutes."
+
+      - alert: McpHighExecutionErrorRate
+        expr: |
+          (
+            sum(rate(mcp_nexus_tool_executions_total{status=~"failed|timed_out"}[5m]))
+            /
+            clamp_min(sum(rate(mcp_nexus_tool_executions_total[5m])), 0.001)
+          ) > 0.15
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Elevated MCP tool execution error rate (>15%)"
+          description: "More than 15% of MCP tool calls failed or timed out over the past 5 minutes."
+
+      - alert: McpGrowingExecutionQueue
+        expr: mcp_nexus_active_executions > 25
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High number of active concurrent MCP executions"
+          description: "In-flight MCP tool executions exceeded 25 for > 2 minutes."
+
+      - alert: McpSuspiciousSecurityEventSpike
+        expr: sum(increase(mcp_nexus_security_events_total{severity=~"high|critical"}[10m])) >= 3
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Spike in high/critical MCP threat protection events"
+          description: "Detected >= 3 high or critical MCP security events (prompt injection, poisoning, SSRF, or policy block) in 10 minutes."

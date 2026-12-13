@@ -1,0 +1,46 @@
+{
+  "title": "MCP Nexus — Performance, Policy & Security Events",
+  "uid": "mcp-nexus-perf-sec",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "MCP Tool Execution Latency p50 / p95 (seconds)",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "histogram_quantile(0.50, sum by (le, server_namespace) (rate(mcp_nexus_tool_execution_duration_seconds_bucket[5m])))", "refId": "A" },
+        { "expr": "histogram_quantile(0.95, sum by (le, server_namespace) (rate(mcp_nexus_tool_execution_duration_seconds_bucket[5m])))", "refId": "B" }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Firewall Policy Decisions",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "sum by (decision, risk_level) (rate(mcp_nexus_policy_decisions_total[5m]))", "refId": "A" }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Security & Threat Protection Events",
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "sum by (event_type, severity) (increase(mcp_nexus_security_events_total[15m]))", "refId": "A" }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Approval Wait Time p95 (seconds)",
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "histogram_quantile(0.95, sum by (le) (rate(mcp_nexus_approval_wait_seconds_bucket[15m])))", "refId": "A" }
+      ]
+    }
+  ]
+}

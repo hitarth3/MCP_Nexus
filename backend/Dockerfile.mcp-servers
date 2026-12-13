@@ -1,0 +1,18 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /srv/mcp
+
+RUN groupadd --system mcpworker && useradd --system --gid mcpworker --home /srv/mcp mcpworker \
+    && mkdir -p /srv/mcp/sandbox && pip install --no-cache-dir "mcp>=1.9.0,<2.0.0" "pydantic>=2.10.3" "httpx>=0.28.1" "psycopg[binary]>=3.2.3"
+
+COPY mcp_servers ./mcp_servers
+RUN chown -R mcpworker:mcpworker /srv/mcp
+
+USER mcpworker
+
+EXPOSE 8107
+
+CMD ["python", "-m", "mcp_servers.fault_sim_server", "--transport", "streamable-http", "--port", "8107"]

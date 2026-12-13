@@ -1,0 +1,60 @@
+# Optional Kubernetes Deployment Manifests for MCP Nexus
+# Requires pre-provisioned Secrets: mcp-nexus-secrets (MONGODB_URI, CREDENTIAL_ENCRYPTION_KEY, REDIS_URL)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mcp-nexus-api
+  labels:
+    app: mcp-nexus-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mcp-nexus-api
+  template:
+    metadata:
+      labels:
+        app: mcp-nexus-api
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: ghcr.io/mcp-nexus/api:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: mcp-nexus-secrets
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            capabilities:
+              drop: ["ALL"]
+          readinessProbe:
+            httpGet:
+              path: /api/v1/ready
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "2Gi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mcp-nexus-api
+spec:
+  selector:
+    app: mcp-nexus-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8000
