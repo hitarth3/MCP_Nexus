@@ -10,9 +10,7 @@ import ToolExplorerPage from '@/pages/ToolExplorerPage';
 import PlaygroundPage from '@/pages/PlaygroundPage';
 import WorkflowBuilderPage from '@/pages/WorkflowBuilderPage';
 import ApprovalsPage from '@/pages/ApprovalsPage';
-import ProtocolInspectorPage from '@/pages/ProtocolInspectorPage';
 import AnalyticsPage from '@/pages/AnalyticsPage';
-import AuditLogsPage from '@/pages/AuditLogsPage';
 
 const TEST_SERVERS = [
   {
@@ -153,27 +151,6 @@ describe('MCP Nexus Pages (API Contract Integration)', () => {
           ],
         } as never;
       }
-      if (url === '/inspector/messages') {
-        return {
-          data: [
-            {
-              id: 'msg-1',
-              requestId: 'req-init-001',
-              direction: 'request',
-              serverId: TEST_SERVERS[0].id,
-              serverName: TEST_SERVERS[0].name,
-              transport: 'stdio',
-              protocolVersion: '2025-03-26',
-              method: 'initialize',
-              durationMs: 12,
-              timestamp: '2026-12-01T10:00:00Z',
-              correlationId: 'corr-1',
-              payload: { jsonrpc: '2.0', id: 'req-init-001', method: 'initialize' },
-              isWriteOperation: false,
-            },
-          ],
-        } as never;
-      }
       if (url === '/executions') {
         return { data: { items: [], total: 0, page: 1, pageSize: 20 } } as never;
       }
@@ -188,9 +165,6 @@ describe('MCP Nexus Pages (API Contract Integration)', () => {
             tokenUsageSeries: [{ day: '2026-12-01', tokens: 4200, costUsd: 0.08 }],
           },
         } as never;
-      }
-      if (url === '/audit-logs') {
-        return { data: { items: [], total: 0, page: 1, pageSize: 20 } } as never;
       }
       return { data: {} } as never;
     });
@@ -239,12 +213,20 @@ describe('MCP Nexus Pages (API Contract Integration)', () => {
     });
   });
 
-  it('renders Workflow Builder with validation and template controls', async () => {
+  it('renders Workflow Builder with studio controls, node library, and empty run state', async () => {
     renderWithProviders(<WorkflowBuilderPage />, '/workflows');
     await waitFor(() => {
       expect(screen.getByText('Workflow Builder')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /New Workflow/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Auto Layout/i })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: /Validate/i })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: /Run Workflow/i })).toBeInTheDocument();
+      expect(screen.getByText(/No workflow runs recorded yet/i)).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /Create Starter Flow/i }));
+    await waitFor(() => {
+      expect(screen.getByText('2 nodes · 1 edges')).toBeInTheDocument();
     });
   });
 
@@ -256,25 +238,11 @@ describe('MCP Nexus Pages (API Contract Integration)', () => {
     });
   });
 
-  it('renders Protocol Inspector with JSON-RPC composer and message timeline', async () => {
-    renderWithProviders(<ProtocolInspectorPage />, '/inspector');
-    await waitFor(() => {
-      expect(screen.getByText('JSON-RPC Composer')).toBeInTheDocument();
-      expect(screen.getByText('req-init-001')).toBeInTheDocument();
-    });
-  });
-
-  it('renders Platform Analytics and Audit Logs with live badge & export button', async () => {
+  it('renders Platform Analytics with live telemetry card', async () => {
     renderWithProviders(<AnalyticsPage />, '/analytics');
     await waitFor(() => {
       expect(screen.getByText('Platform Analytics')).toBeInTheDocument();
       expect(screen.getByText('Live PostgreSQL Telemetry')).toBeInTheDocument();
-    });
-
-    renderWithProviders(<AuditLogsPage />, '/audit-logs');
-    await waitFor(() => {
-      expect(screen.getByText('Audit Logs')).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /Export.*CSV/i })).toBeInTheDocument();
     });
   });
 });

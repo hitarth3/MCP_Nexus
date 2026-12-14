@@ -175,17 +175,44 @@
   font-family: inherit;
 }
 
-.dark .react-flow__controls button {
+.react-flow__controls {
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.65rem;
+  overflow: hidden;
+  box-shadow: 0 2px 8px hsl(var(--foreground) / 0.06);
+}
+
+.react-flow__controls button {
   background-color: hsl(var(--card));
   border-color: hsl(var(--border));
   color: hsl(var(--foreground));
 }
 
-.dark .react-flow__controls button:hover {
+.react-flow__controls button:hover {
   background-color: hsl(var(--accent));
 }
 
-.dark .react-flow__minimap {
+.react-flow__controls button svg {
+  fill: currentColor;
+}
+
+.react-flow__minimap {
   background-color: hsl(var(--card));
   border: 1px solid hsl(var(--border));
+  border-radius: 0.65rem;
+  overflow: hidden;
+}
+
+.react-flow__edge-path {
+  stroke: hsl(var(--muted-foreground) / 0.6);
+  stroke-width: 1.75;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: hsl(var(--primary));
+  stroke-width: 2.25;
+}
+
+.react-flow__attribution {
+  display: none;
 }
