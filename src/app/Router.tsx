@@ -14,14 +14,11 @@ const ToolExplorerPage = lazy(() => import('@/pages/ToolExplorerPage'));
 const ResourcesPage = lazy(() => import('@/pages/ResourcesPage'));
 const PromptsPage = lazy(() => import('@/pages/PromptsPage'));
 const PlaygroundPage = lazy(() => import('@/pages/PlaygroundPage'));
-const ProtocolInspectorPage = lazy(() => import('@/pages/ProtocolInspectorPage'));
 const WorkflowBuilderPage = lazy(() => import('@/pages/WorkflowBuilderPage'));
-const AIAssistantPage = lazy(() => import('@/pages/AIAssistantPage'));
 const ExecutionHistoryPage = lazy(() => import('@/pages/ExecutionHistoryPage'));
 const ApprovalsPage = lazy(() => import('@/pages/ApprovalsPage'));
 const SecurityCenterPage = lazy(() => import('@/pages/SecurityCenterPage'));
 const AnalyticsPage = lazy(() => import('@/pages/AnalyticsPage'));
-const AuditLogsPage = lazy(() => import('@/pages/AuditLogsPage'));
 const SettingsPage = lazy(() => import('@/pages/SettingsPage'));
 const LoginPage = lazy(() => import('@/pages/LoginPage'));
 const GoogleCallbackPage = lazy(() => import('@/pages/GoogleCallbackPage'));
@@ -67,14 +64,11 @@ export function AppRouter() {
             <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/prompts" element={<PromptsPage />} />
             <Route path="/playground" element={<PlaygroundPage />} />
-            <Route path="/inspector" element={<ProtocolInspectorPage />} />
             <Route path="/workflows" element={<WorkflowBuilderPage />} />
-            <Route path="/assistant" element={<AIAssistantPage />} />
             <Route path="/executions" element={<ExecutionHistoryPage />} />
             <Route path="/approvals" element={<ApprovalsPage />} />
             <Route path="/security" element={<SecurityCenterPage />} />
             <Route path="/analytics" element={<AnalyticsPage />} />
-            <Route path="/audit-logs" element={<AuditLogsPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/unauthorized" element={<UnauthorizedPage />} />
             <Route path="*" element={<NotFoundPage />} />

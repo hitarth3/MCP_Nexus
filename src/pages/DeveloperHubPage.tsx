@@ -2,16 +2,15 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
-  Bot,
   Check,
   CheckCircle2,
   Copy,
+  GitBranch,
   KeyRound,
   Lock,
   Mail,
   PlaySquare,
   Server,
-  Sparkles,
 } from 'lucide-react';
 import { authService, serverService } from '@/services';
 import { useAuthStore } from '@/store/authStore';
@@ -121,9 +120,9 @@ export default function DeveloperHubPage() {
         subtitle="Authorize your personal accounts once to unlock every workspace MCP app—no local keys or server configuration needed."
         actions={
           <Button asChild size="sm">
-            <Link to="/assistant">
-              <Bot className="h-3.5 w-3.5" />
-              Open AI Assistant
+            <Link to="/workflows">
+              <GitBranch className="h-3.5 w-3.5" />
+              Open Workflows
             </Link>
           </Button>
         }
@@ -379,25 +378,15 @@ export default function DeveloperHubPage() {
                           {atlassianStatus?.configured ? 'Authorize with Jira' : 'Jira OAuth Secret Pending (Settings)'}
                         </Button>
                       ) : (
-                        <>
                           <Button
                             size="sm"
                             variant="outline"
-                            className="flex-1"
+                            className="w-full"
                             onClick={() => navigate(`/playground?server=${srv.id}`)}
                           >
                             <PlaySquare className="h-3.5 w-3.5" />
                             Use Tools
                           </Button>
-                          <Button
-                            size="sm"
-                            className="flex-1"
-                            onClick={() => navigate('/assistant')}
-                          >
-                            <Sparkles className="h-3.5 w-3.5" />
-                            Ask AI
-                          </Button>
-                        </>
                       )}
                     </div>
                   </div>
